@@ -1,0 +1,26 @@
+# Render.com "Blueprint" - creates the backend web service automatically.
+# Render dashboard -> New -> Blueprint -> pick your GitHub repo.
+services:
+  - type: web
+    name: novacart-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: ./build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /api/health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false # paste your Neon PostgreSQL URL in the dashboard
+      - key: FRONTEND_URL
+        sync: false # e.g. https://novacart.vercel.app
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false # e.g. https://novacart.vercel.app
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false # e.g. https://novacart.vercel.app

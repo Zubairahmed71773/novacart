@@ -1,0 +1,45 @@
+# Continuous Integration: every push / pull request runs the tests and the build.
+# Vercel and Render then deploy automatically from the main branch (Continuous Deployment).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend tests (Django)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python manage.py makemigrations --noinput
+      - run: python manage.py check --deploy --fail-level ERROR
+        env:
+          DEBUG: "False"
+          SECRET_KEY: ci-only-secret-key-that-is-long-enough-for-checks-1234567890
+      - run: python manage.py test
+
+  frontend:
+    name: Frontend build (React)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run build
+        env:
+          VITE_API_URL: https://example.com/api
