@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>NovaCart - Premium Online Store</title>
+    <meta name="description" content="NovaCart is a premium online store for electronics, fashion, beauty and home - curated quality, fast delivery and secure checkout." />
+    <meta name="theme-color" content="#1c1917" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NovaCart - Premium Online Store" />
+    <meta property="og:description" content="Curated premium products with fast delivery and secure checkout." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply the saved theme before React loads - avoids a white flash in dark mode.
+      try {
+        var ui = JSON.parse(localStorage.getItem('lc_ui') || '{}');
+        var dark = ui.theme ? ui.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/assets/index-mIeFy0Hv.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/state-DSm0HlJ-.js">
+    <link rel="modulepreload" crossorigin href="/assets/motion-BOLvmnEs.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-Tg4302UZ.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-C2j2zwBY.css">
+  </head>
+  <body>
+    <noscript>Please enable JavaScript to use NovaCart.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
